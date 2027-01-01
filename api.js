@@ -78,7 +78,7 @@ export async function finishSignIn() {
 
 export async function signOut() {
   if (session && !C().demoUser) {
-    try { await send("POST", "/auth/v1/logout", { token: session.access_token }); } catch { /* signed out here either way */ }
+    try { await send("POST", "/auth/v1/logout?scope=local", { token: session.access_token }); } catch { /* signed out here either way */ }
   }
   keep(null);
 }
